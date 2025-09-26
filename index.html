@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌾 AI CropAdvisor - Smart Farming Intelligence Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .gradient-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gradient-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .gradient-success {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .gradient-warning {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        .gradient-orange {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        .holographic-text {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #ffeaa7);
+            background-size: 400% 400%;
+            animation: holographic 4s ease-in-out infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        @keyframes holographic {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+            }
+            50% { 
+                transform: scale(1.05); 
+                box-shadow: 0 0 30px rgba(102, 126, 234, 0.8);
+            }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .neural-bg {
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(67, 233, 123, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        
+        .modern-header {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.95) 100%);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .ai-chat-bubble {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .farmer-chat-bubble {
+            background: linear-gradient(135deg, rgba(67, 233, 123, 0.2) 0%, rgba(56, 249, 215, 0.2) 100%);
+            border: 1px solid rgba(67, 233, 123, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .typing-indicator {
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .typing-indicator span {
+            height: 8px;
+            width: 8px;
+            border-radius: 50%;
+            background: #667eea;
+            display: inline-block;
+            margin: 0 2px;
+            animation: typing-dots 1.4s infinite ease-in-out;
+        }
+        
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing-dots {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        
+        .iot-sensor {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .iot-sensor::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(67, 233, 123, 0.3), transparent);
+            animation: dataStream 2s linear infinite;
+        }
+        
+        @keyframes dataStream {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .voice-wave {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+        }
+        
+        .voice-wave span {
+            width: 3px;
+            background: #4facfe;
+            border-radius: 2px;
+            animation: voice-wave 1s ease-in-out infinite;
+        }
+        
+        .voice-wave span:nth-child(1) { height: 10px; animation-delay: 0s; }
+        .voice-wave span:nth-child(2) { height: 20px; animation-delay: 0.1s; }
+        .voice-wave span:nth-child(3) { height: 15px; animation-delay: 0.2s; }
+        .voice-wave span:nth-child(4) { height: 25px; animation-delay: 0.3s; }
+        .voice-wave span:nth-child(5) { height: 12px; animation-delay: 0.4s; }
+        
+        @keyframes voice-wave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.3); }
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .language-selector {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .satellite-orbit {
+            animation: orbit 10s linear infinite;
+        }
+        
+        @keyframes orbit {
+            0% { transform: rotate(0deg) translateX(50px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(50px) rotate(-360deg); }
+        }
+        
+        .ml-processing {
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border: 2px dashed rgba(102, 126, 234, 0.3);
+            animation: processing 2s ease-in-out infinite;
+        }
+        
+        @keyframes processing {
+            0%, 100% { border-color: rgba(102, 126, 234, 0.3); }
+            50% { border-color: rgba(102, 126, 234, 0.8); }
+        }
+        
+        .sustainability-meter {
+            background: conic-gradient(from 0deg, #ef4444 0deg 120deg, #f59e0b 120deg 240deg, #10b981 240deg 360deg);
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .sustainability-meter::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            background: #1f2937;
+            border-radius: 50%;
+        }
+        
+        .crop-disease-scanner {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(245, 158, 11, 0.1) 100%);
+            border: 2px solid rgba(239, 68, 68, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .crop-disease-scanner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ef4444, transparent);
+            animation: scanner 2s linear infinite;
+        }
+        
+        @keyframes scanner {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(200px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white neural-bg min-h-screen">
+    
+    <!-- Modern Navigation Header -->
+    <nav class="modern-header fixed top-0 w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Logo & Brand -->
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <div class="pulse-glow rounded-full p-3 gradient-success">
+                        <i class="fas fa-brain text-2xl text-white"></i>
+                    </div>
+                    <div class="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full animate-ping"></div>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold holographic-text">AI CropAdvisor</h1>
+                    <p class="text-xs text-gray-400">SIH 2025 Innovation</p>
+                </div>
+            </div>
+            
+            <!-- Language Selector -->
+            <div class="hidden md:flex items-center space-x-4">
+                <select class="language-selector px-3 py-2 rounded-lg text-sm focus:outline-none">
+                    <option value="en">🇮🇳 English</option>
+                    <option value="hi">🇮🇳 हिंदी</option>
+                    <option value="pa">🇮🇳 ਪੰਜਾਬੀ</option>
+                    <option value="bn">🇮🇳 বাংলা</option>
+                    <option value="te">🇮🇳 తెలుగు</option>
+                    <option value="ta">🇮🇳 தமிழ்</option>
+                    <option value="mr">🇮🇳 मराठी</option>
+                    <option value="gu">🇮🇳 ગુજરાતી</option>
+                </select>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="flex items-center space-x-4">
+                <button class="gradient-primary px-4 py-2 rounded-lg card-hover text-sm">
+                    <i class="fas fa-microphone mr-2"></i>Voice Chat
+                </button>
+                <button class="gradient-success px-4 py-2 rounded-lg card-hover text-sm">
+                    <i class="fas fa-camera mr-2"></i>Scan Crop
+                </button>
+                <div class="relative">
+                    <i class="fas fa-bell text-xl text-yellow-400 pulse-glow cursor-pointer"></i>
+                    <span class="absolute -top-2 -right-2 bg-red-500 text-xs rounded-full w-5 h-5 flex items-center justify-center">5</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-28 pb-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <div class="floating mb-8">
+                    <h2 class="text-6xl font-bold mb-4">
+                        AI-Powered Crop Intelligence
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-6">
+                        Multilingual • Voice-Enabled • Offline-Ready • Disease Detection
+                    </p>
+                    <div class="flex items-center justify-center space-x-8 text-sm text-gray-400">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-satellite text-blue-400"></i>
+                            <span>Real-time Satellite Data</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-chart-line text-green-400"></i>
+                            <span>Smart Analytics</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-language text-purple-400"></i>
+                            <span>8+ Indian Languages</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-wifi text-red-400"></i>
+                            <span>Offline Capable</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AI Chat Interface Demo -->
+            <div class="max-w-4xl mx-auto mb-12">
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold flex items-center">
+                            <i class="fas fa-comments mr-3 text-blue-400"></i>
+                            AI Assistant Chat Demo
+                        </h3>
+                        <div class="flex items-center space-x-3">
+                            <button class="gradient-primary px-3 py-1 rounded-lg text-sm" onclick="toggleVoiceMode()">
+                                <i class="fas fa-microphone mr-1"></i>Voice
+                            </button>
+                            <button class="gradient-success px-3 py-1 rounded-lg text-sm" onclick="switchLanguage()">
+                                <i class="fas fa-language mr-1"></i>हिंदी
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4 mb-6 max-h-96 overflow-y-auto" id="chatContainer">
+                        <!-- Farmer Message -->
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-full gradient-warning flex items-center justify-center">
+                                <i class="fas fa-user text-white text-sm"></i>
+                            </div>
+                            <div class="farmer-chat-bubble rounded-2xl px-4 py-3 max-w-md">
+                                <p class="text-sm">My soil has low moisture and the weather is hot. Which crop should I plant?</p>
+                                <div class="text-xs text-gray-400 mt-1">Farmer • Voice Input</div>
+                            </div>
+                        </div>
+                        
+                        <!-- AI Response -->
+                        <div class="flex items-start space-x-3 justify-end">
+                            <div class="ai-chat-bubble rounded-2xl px-4 py-3 max-w-md">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <i class="fas fa-brain text-blue-400"></i>
+                                    <span class="text-sm font-semibold">AI CropAdvisor</span>
+                                </div>
+                                <p class="text-sm mb-3">Based on your soil and weather conditions, I recommend the following crops:</p>
+                                
+                                <div class="space-y-2">
+                                    <div class="bg-gray-800/50 rounded-lg p-3">
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="font-semibold text-green-400">🌾 Pearl Millet</span>
+                                            <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">95% Match</span>
+                                        </div>
+                                        <div class="text-xs text-gray-400">Low water • Heat tolerant • ₹45,000/hectare profit</div>
+                                    </div>
+                                    
+                                    <div class="bg-gray-800/50 rounded-lg p-3">
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="font-semibold text-yellow-400">🥜 Groundnut</span>
+                                            <span class="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">88% Match</span>
+                                        </div>
+                                        <div class="text-xs text-gray-400">Drought resistant • High market demand • ₹55,000/hectare profit</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-xs text-gray-400 mt-3 flex items-center">
+                                    <i class="fas fa-satellite mr-1"></i>
+                                    Satellite data analyzed • Real-time processing
+                                </div>
+                            </div>
+                            <div class="w-8 h-8 rounded-full gradient-primary flex items-center justify-center">
+                                <i class="fas fa-robot text-white text-sm"></i>
+                            </div>
+                        </div>
+                        
+                        <!-- Typing Indicator -->
+                        <div class="flex items-start space-x-3 justify-end" id="typingIndicator" style="display: none;">
+                            <div class="ai-chat-bubble rounded-2xl px-4 py-3">
+                                <div class="typing-indicator">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                            <div class="w-8 h-8 rounded-full gradient-primary flex items-center justify-center">
+                                <i class="fas fa-robot text-white text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Input -->
+                    <div class="flex items-center space-x-3">
+                        <div class="flex-1 relative">
+                            <input type="text" id="chatInput" placeholder="Type your question or press the mic button..." 
+                                   class="w-full bg-gray-800/50 border border-gray-600 rounded-xl px-4 py-3 pr-12 focus:border-blue-400 focus:outline-none">
+                            <button class="absolute right-3 top-3 text-gray-400 hover:text-blue-400" onclick="startVoiceInput()">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                        </div>
+                        <button class="gradient-primary px-6 py-3 rounded-xl card-hover" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Features Dashboard -->
+    <section class="px-6 pb-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Main Analysis Panel -->
+                <div class="lg:col-span-2 space-y-8">
+                    
+                    <!-- Real-time Soil Analysis -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-2xl font-bold flex items-center">
+                                <i class="fas fa-microscope mr-3 text-green-400"></i>
+                                Real-time Soil Analysis
+                            </h3>
+                            <div class="flex items-center space-x-2 text-sm">
+                                <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                                <span class="text-green-400">Live Data</span>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                            <!-- Smart Sensor Data -->
+                            <div class="iot-sensor bg-gray-800/30 rounded-xl p-4">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-tint text-blue-400"></i>
+                                        <span class="font-semibold">Soil Moisture</span>
+                                    </div>
+                                    <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Demo</span>
+                                </div>
+                                <div class="text-3xl font-bold text-blue-400 mb-2">34%</div>
+                                <div class="text-sm text-gray-400">Needs irrigation in 2 days</div>
+                                <div class="w-full bg-gray-700 rounded-full h-2 mt-3">
+                                    <div class="bg-blue-400 h-2 rounded-full" style="width: 34%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="iot-sensor bg-gray-800/30 rounded-xl p-4">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-flask text-purple-400"></i>
+                                        <span class="font-semibold">pH Level</span>
+                                    </div>
+                                    <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded">Demo</span>
+                                </div>
+                                <div class="text-3xl font-bold text-purple-400 mb-2">6.8</div>
+                                <div class="text-sm text-gray-400">Optimal for most crops</div>
+                                <div class="w-full bg-gray-700 rounded-full h-2 mt-3">
+                                    <div class="bg-purple-400 h-2 rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="iot-sensor bg-gray-800/30 rounded-xl p-4">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-leaf text-green-400"></i>
+                                        <span class="font-semibold">NPK Levels</span>
+                                    </div>
+                                    <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">Demo</span>
+                                </div>
+                                <div class="text-3xl font-bold text-green-400 mb-2">Good</div>
+                                <div class="text-sm text-gray-400">N:120 P:45 K:78 ppm</div>
+                                <div class="flex space-x-1 mt-3">
+                                    <div class="flex-1 bg-green-400 h-2 rounded"></div>
+                                    <div class="flex-1 bg-yellow-400 h-2 rounded"></div>
+                                    <div class="flex-1 bg-green-400 h-2 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Satellite Data Integration -->
+                        <div class="border-t border-gray-700/50 pt-6">
+                            <h4 class="text-lg font-semibold mb-4 flex items-center">
+                                <i class="fas fa-satellite mr-2 text-cyan-400"></i>
+                                Satellite Data Analysis
+                                <div class="satellite-orbit ml-4">
+                                    <i class="fas fa-satellite text-cyan-400"></i>
+                                </div>
+                            </h4>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="bg-gray-800/30 rounded-xl p-4">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="font-semibold">NDVI Index</span>
+                                        <span class="text-xs bg-cyan-500/20 text-cyan-400 px-2 py-1 rounded">Sentinel-2</span>
+                                    </div>
+                                    <div class="text-2xl font-bold text-cyan-400 mb-2">0.72</div>
+                                    <div class="text-sm text-gray-400">Healthy vegetation detected</div>
+                                </div>
+                                
+                                <div class="bg-gray-800/30 rounded-xl p-4">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="font-semibold">Field Boundary</span>
+                                        <span class="text-xs bg-cyan-500/20 text-cyan-400 px-2 py-1 rounded">Bhuvan API</span>
+                                    </div>
+                                    <div class="text-2xl font-bold text-cyan-400 mb-2">4.8 Ha</div>
+                                    <div class="text-sm text-gray-400">Auto-detected area</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- ML Crop Recommendations -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-2xl font-bold flex items-center">
+                                <i class="fas fa-brain mr-3 text-purple-400"></i>
+                                AI Crop Recommendations
+                            </h3>
+                            <button class="gradient-primary px-4 py-2 rounded-lg card-hover" onclick="runMLAnalysis()">
+                                <i class="fas fa-cogs mr-2"></i>Run Analysis
+                            </button>
+                        </div>
+                        
+                        <div class="ml-processing rounded-xl p-6 mb-6" id="mlProcessing" style="display: none;">
+                            <div class="text-center">
+                                <div class="inline-flex items-center space-x-3 mb-4">
+                                    <div class="w-8 h-8 border-4 border-blue-400 border-t-transparent rounded-full animate-spin"></div>
+                                    <span class="text-lg font-semibold">AI Processing...</span>
+                                </div>
+                                <div class="space-y-2 text-sm text-gray-400">
+                                    <div>✓ Analyzing soil composition</div>
+                                    <div>✓ Processing weather patterns</div>
+                                    <div>✓ Checking market trends</div>
+                                    <div>⏳ Calculating sustainability scores</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="mlResults" class="space-y-6">
+                            <!-- Top Recommendations -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="bg-gradient-to-br from-green-500/20 to-green-600/20 border border-green-500/30 rounded-xl p-6">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="text-4xl">🌾</div>
+                                            <div>
+                                                <h4 class="text-xl font-bold">Pearl Millet</h4>
+                                                <p class="text-sm text-gray-400">बाजरा</p>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-2xl font-bold text-green-400">95%</div>
+                                            <div class="text-xs text-gray-400">Match Score</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="space-y-3">
+                                        <div class="flex justify-between text-sm">
+                                            <span>Expected Yield:</span>
+                                            <span class="font-semibold text-green-400">2.5-3 tons/ha</span>
+                                        </div>
+                                        <div class="flex justify-between text-sm">
+                                            <span>Profit Margin:</span>
+                                            <span class="font-semibold text-blue-400">₹45,000/ha</span>
+                                        </div>
+                                        <div class="flex justify-between text-sm">
+                                            <span>Water Requirement:</span>
+                                            <span class="font-semibold text-yellow-400">Low (350mm)</span>
+                                        </div>
+                                        <div class="flex justify-between text-sm">
+                                            <span>Sustainability:</span>
+                                            <div class="flex items-center space-x-2">
+                                                <div class="sustainability-meter w-6 h-6"></div>
+                                                <span class="font-semibold text-green-400">Excellent</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-gradient-to-br from-yellow-500/20 to-yellow-600/20 border border-yellow-500/30 rounded-xl p-6">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="text-4xl">🥜</div>
+                                            <div>
+                                                <h4 class="text-xl font-bold">Groundnut</h4>
+                                                <p class="text-sm text-gray-400">मूंगफली</p>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-2xl font-bold text-yellow-400">88%</div>
+                                            <div class="text-xs text-gray-400">Match Score</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="space-y-3">
+                                        <div class="flex justify-between text-sm">
+                                            <span>Expected Yield:</span>
+                                            <span class="font-semibold text-green-400">1.5-2 tons/ha</span>
+                                        </div>
+                                        <div class="flex justify-between text-sm">
+                                            <span>Profit Margin:</span>
+                                            <span class="font-semibold text-blue-400">₹55,000/ha</span>
+                                        </div>
+                                        <div class="flex justify-between text-sm">
+                                            <span>Water Requirement:</span>
+                                            <span class="font-semibold text-yellow-400">Medium (500mm)</span>
+                                        </div>
+                                        <div class="flex justify-between text-sm">
+                                            <span>Market Demand:</span>
+                                            <span class="font-semibold text-green-400">High</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Detailed Analysis -->
+                            <div class="bg-gray-800/30 rounded-xl p-6">
+                                <h4 class="text-lg font-semibold mb-4 flex items-center">
+                                    <i class="fas fa-chart-line mr-2 text-blue-400"></i>
+                                    Detailed Market & Risk Analysis
+                                </h4>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div class="text-center">
+                                        <div class="text-3xl font-bold text-green-400 mb-2">₹2,150</div>
+                                        <div class="text-sm text-gray-400">Current Market Price/quintal</div>
+                                        <div class="text-xs text-green-400 mt-1">↗ +12% from last month</div>
+                                    </div>
+                                    
+                                    <div class="text-center">
+                                        <div class="text-3xl font-bold text-blue-400 mb-2">85%</div>
+                                        <div class="text-sm text-gray-400">Weather Favorability</div>
+                                        <div class="text-xs text-blue-400 mt-1">Good monsoon predicted</div>
+                                    </div>
+                                    
+                                    <div class="text-center">
+                                        <div class="text-3xl font-bold text-purple-400 mb-2">Low</div>
+                                        <div class="text-sm text-gray-400">Risk Assessment</div>
+                                        <div class="text-xs text-purple-400 mt-1">Drought resistant variety</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <!-- Side Panel -->
+                <div class="space-y-8">
+                    
+                    <!-- Disease Detection Scanner -->
+                    <div class="glass-card rounded-xl p-6">
+                        <h3 class="text-xl font-bold mb-6 flex items-center">
+                            <i class="fas fa-camera mr-3 text-red-400"></i>
+                            Crop Disease Scanner
+                        </h3>
+                        
+                        <div class="crop-disease-scanner rounded-xl p-6 mb-4 text-center">
+                            <div class="mb-4">
+                                <i class="fas fa-camera text-4xl text-red-400 mb-3"></i>
+                                <p class="text-sm text-gray-400">Take a photo of your crop</p>
+                            </div>
+                            <button class="gradient-secondary px-4 py-2 rounded-lg card-hover w-full">
+                                <i class="fas fa-camera mr-2"></i>Scan for Diseases
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-400">Last Scan:</span>
+                                <span class="text-green-400">Healthy ✓</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-400">Confidence:</span>
+                                <span class="text-blue-400">94%</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-400">Offline Mode:</span>
+                                <span class="text-green-400">Available ✓</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Voice Assistant -->
+                    <div class="glass-card rounded-xl p-6">
+                        <h3 class="text-xl font-bold mb-6 flex items-center">
+                            <i class="fas fa-microphone mr-3 text-blue-400"></i>
+                            Voice Assistant
+                        </h3>
+                        
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 rounded-full gradient-primary mx-auto mb-4 flex items-center justify-center cursor-pointer card-hover" onclick="toggleVoiceAssistant()">
+                                <i class="fas fa-microphone text-2xl text-white" id="voiceIcon"></i>
+                            </div>
+                            <p class="text-sm text-gray-400" id="voiceStatus">Tap to speak in your language</p>
+                        </div>
+                        
+                        <div class="voice-wave justify-center mb-4" id="voiceWave" style="display: none;">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        
+                        <div class="space-y-2 text-xs">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-check text-green-400"></i>
+                                <span>8+ Indian Languages</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-check text-green-400"></i>
+                                <span>Offline Speech Recognition</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-check text-green-400"></i>
+                                <span>Natural Language Processing</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Weather & Market -->
+                    <div class="glass-card rounded-xl p-6">
+                        <h3 class="text-xl font-bold mb-6 flex items-center">
+                            <i class="fas fa-cloud-sun mr-3 text-yellow-400"></i>
+                            Weather & Market
+                        </h3>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-gray-800/30 rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-sun text-yellow-400"></i>
+                                        <span class="font-semibold">Today</span>
+                                    </div>
+                                    <span class="text-lg font-bold">32°C</span>
+                                </div>
+                                <div class="text-sm text-gray-400">Clear sky, 65% humidity</div>
+                                <div class="text-xs text-blue-400 mt-1">Good for field work</div>
+                            </div>
+                            
+                            <div class="bg-gray-800/30 rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-chart-line text-green-400"></i>
+                                        <span class="font-semibold">Market</span>
+                                    </div>
+                                    <span class="text-lg font-bold text-green-400">↗ +5%</span>
+                                </div>
+                                <div class="text-sm text-gray-400">Wheat: ₹2,150/q</div>
+                                <div class="text-xs text-green-400 mt-1">Best time to sell</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Offline Mode Status -->
+                    <div class="glass-card rounded-xl p-6">
+                        <h3 class="text-xl font-bold mb-6 flex items-center">
+                            <i class="fas fa-wifi mr-3 text-green-400"></i>
+                            Connectivity Status
+                        </h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm">Internet Connection</span>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                                    <span class="text-green-400 text-sm">Online</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm">Offline Database</span>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-3 h-3 bg-blue-400 rounded-full"></div>
+                                    <span class="text-blue-400 text-sm">Synced</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm">Voice Models</span>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-3 h-3 bg-purple-400 rounded-full"></div>
+                                    <span class="text-purple-400 text-sm">Downloaded</span>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-blue-500/20 border border-blue-500/30 rounded-lg p-3 mt-4">
+                                <div class="text-sm font-semibold text-blue-400 mb-1">Offline Mode Ready</div>
+                                <div class="text-xs text-gray-400">All core features work without internet</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comprehensive Demo Section -->
+    <section class="px-6 pb-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12 holographic-text">
+                🎮 Complete Interactive Demo Platform
+            </h2>
+            
+            <!-- Main Demo Controls -->
+            <div class="glass-card rounded-2xl p-8 mb-12">
+                <div class="text-center mb-8">
+                    <h3 class="text-3xl font-bold mb-4">🏆 Full SIH 2025 Demo Experience</h3>
+                    <p class="text-lg text-gray-300 mb-6">Experience all features in one comprehensive demonstration</p>
+                    <button class="gradient-primary px-8 py-4 rounded-xl text-lg font-semibold card-hover" onclick="startFullDemo()">
+                        <i class="fas fa-rocket mr-3"></i>Launch Complete Demo
+                    </button>
+                </div>
+                
+                <!-- Demo Progress Tracker -->
+                <div class="bg-gray-800/30 rounded-xl p-6" id="demoProgress" style="display: none;">
+                    <h4 class="text-xl font-semibold mb-4 flex items-center">
+                        <i class="fas fa-tasks mr-3 text-blue-400"></i>
+                        Demo Progress
+                    </h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm">Voice Assistant Test</span>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-4 h-4 rounded-full bg-gray-600" id="voice-status"></div>
+                                <span class="text-xs text-gray-400" id="voice-text">Pending</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm">Disease Scanner Test</span>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-4 h-4 rounded-full bg-gray-600" id="scanner-status"></div>
+                                <span class="text-xs text-gray-400" id="scanner-text">Pending</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm">AI Analysis Test</span>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-4 h-4 rounded-full bg-gray-600" id="ai-status"></div>
+                                <span class="text-xs text-gray-400" id="ai-text">Pending</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm">Multilingual Support</span>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-4 h-4 rounded-full bg-gray-600" id="lang-status"></div>
+                                <span class="text-xs text-gray-400" id="lang-text">Pending</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm">Offline Mode Test</span>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-4 h-4 rounded-full bg-gray-600" id="offline-status"></div>
+                                <span class="text-xs text-gray-400" id="offline-text">Pending</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 bg-gray-700 rounded-full h-3">
+                        <div class="bg-gradient-to-r from-blue-500 to-green-500 h-3 rounded-full transition-all duration-500" id="progressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Individual Demo Features -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                
+                <!-- Voice Demo -->
+                <div class="glass-card rounded-xl p-6 text-center card-hover">
+                    <div class="w-20 h-20 rounded-full gradient-primary mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-microphone text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Voice Assistant Demo</h3>
+                    <p class="text-sm text-gray-400 mb-4">Multilingual speech recognition and natural language processing</p>
+                    <div class="space-y-2 text-xs text-gray-400 mb-4">
+                        <div>✓ 8+ Indian Languages</div>
+                        <div>✓ Offline Speech Recognition</div>
+                        <div>✓ Real-time Processing</div>
+                    </div>
+                    <button class="gradient-primary px-6 py-3 rounded-lg card-hover w-full" onclick="startVoiceDemo()">
+                        <i class="fas fa-play mr-2"></i>Test Voice Features
+                    </button>
+                </div>
+                
+                <!-- Disease Scanner Demo -->
+                <div class="glass-card rounded-xl p-6 text-center card-hover">
+                    <div class="w-20 h-20 rounded-full gradient-secondary mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-camera text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Disease Scanner Demo</h3>
+                    <p class="text-sm text-gray-400 mb-4">Computer vision for crop disease detection and treatment</p>
+                    <div class="space-y-2 text-xs text-gray-400 mb-4">
+                        <div>✓ Real-time Image Analysis</div>
+                        <div>✓ Disease Identification</div>
+                        <div>✓ Treatment Recommendations</div>
+                    </div>
+                    <button class="gradient-secondary px-6 py-3 rounded-lg card-hover w-full" onclick="startScannerDemo()">
+                        <i class="fas fa-camera mr-2"></i>Test Scanner
+                    </button>
+                </div>
+                
+                <!-- ML Analysis Demo -->
+                <div class="glass-card rounded-xl p-6 text-center card-hover">
+                    <div class="w-20 h-20 rounded-full gradient-success mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-brain text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">AI Analysis Demo</h3>
+                    <p class="text-sm text-gray-400 mb-4">Machine learning crop recommendations and market analysis</p>
+                    <div class="space-y-2 text-xs text-gray-400 mb-4">
+                        <div>✓ Crop Recommendation Engine</div>
+                        <div>✓ Market Price Analysis</div>
+                        <div>✓ Sustainability Scoring</div>
+                    </div>
+                    <button class="gradient-success px-6 py-3 rounded-lg card-hover w-full" onclick="startMLDemo()">
+                        <i class="fas fa-cogs mr-2"></i>Test AI Engine
+                    </button>
+                </div>
+                
+                <!-- Satellite Integration Demo -->
+                <div class="glass-card rounded-xl p-6 text-center card-hover">
+                    <div class="w-20 h-20 rounded-full gradient-warning mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-satellite text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Satellite Data Demo</h3>
+                    <p class="text-sm text-gray-400 mb-4">Real-time earth observation and field boundary detection</p>
+                    <div class="space-y-2 text-xs text-gray-400 mb-4">
+                        <div>✓ NDVI Analysis</div>
+                        <div>✓ Field Boundary Detection</div>
+                        <div>✓ Weather Integration</div>
+                    </div>
+                    <button class="gradient-warning px-6 py-3 rounded-lg card-hover w-full" onclick="startSatelliteDemo()">
+                        <i class="fas fa-satellite mr-2"></i>Test Satellite
+                    </button>
+                </div>
+                
+                <!-- Offline Mode Demo -->
+                <div class="glass-card rounded-xl p-6 text-center card-hover">
+                    <div class="w-20 h-20 rounded-full gradient-orange mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-wifi text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Offline Mode Demo</h3>
+                    <p class="text-sm text-gray-400 mb-4">Full functionality without internet connection</p>
+                    <div class="space-y-2 text-xs text-gray-400 mb-4">
+                        <div>✓ Local Database</div>
+                        <div>✓ Offline Voice Models</div>
+                        <div>✓ Cached Recommendations</div>
+                    </div>
+                    <button class="gradient-orange px-6 py-3 rounded-lg card-hover w-full" onclick="startOfflineDemo()">
+                        <i class="fas fa-download mr-2"></i>Test Offline
+                    </button>
+                </div>
+                
+                <!-- Market Intelligence Demo -->
+                <div class="glass-card rounded-xl p-6 text-center card-hover">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-chart-line text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Market Intelligence Demo</h3>
+                    <p class="text-sm text-gray-400 mb-4">Real-time price trends and demand forecasting</p>
+                    <div class="space-y-2 text-xs text-gray-400 mb-4">
+                        <div>✓ Price Trend Analysis</div>
+                        <div>✓ Demand Forecasting</div>
+                        <div>✓ Profit Optimization</div>
+                    </div>
+                    <button class="bg-gradient-to-br from-purple-500 to-pink-500 px-6 py-3 rounded-lg card-hover w-full text-white" onclick="startMarketDemo()">
+                        <i class="fas fa-chart-bar mr-2"></i>Test Market AI
+                    </button>
+                </div>
+                
+            </div>
+            
+            <!-- Demo Results Panel -->
+            <div class="glass-card rounded-2xl p-8" id="demoResults" style="display: none;">
+                <h3 class="text-2xl font-bold mb-6 flex items-center">
+                    <i class="fas fa-trophy mr-3 text-yellow-400"></i>
+                    Demo Results Summary
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4 text-green-400">✅ Successfully Demonstrated</h4>
+                        <ul class="space-y-2 text-sm" id="successList">
+                            <!-- Dynamic content -->
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4 text-blue-400">🎯 Key Features Showcased</h4>
+                        <ul class="space-y-2 text-sm" id="featuresList">
+                            <!-- Dynamic content -->
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-8 text-center">
+                    <button class="gradient-primary px-8 py-3 rounded-xl font-semibold" onclick="resetDemo()">
+                        <i class="fas fa-redo mr-2"></i>Run Demo Again
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack -->
+    <section class="px-6 pb-12">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12 holographic-text">
+                🚀 SIH 2025 Technology Stack
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- AI/ML Stack -->
+                <div class="glass-card rounded-xl p-6 text-center card-hover">
+                    <div class="w-16 h-16 rounded-full gradient-primary mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-brain text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">AI/ML Engine</h3>
+                    <p class="text-sm text-gray-400 mb-4">Advanced crop prediction and disease detection</p>
+                    <div class="text-xs space-y-1">
+                        <div class="bg-blue-500/20 text-blue-400 px-2 py-1 rounded">TensorFlow</div>
+                        <div class="bg-green-500/20 text-green-400 px-2 py-1 rounded">scikit-learn</div>
+                        <div class="bg-purple-500/20 text-purple-400 px-2 py-1 rounded">OpenCV</div>
+                    </div>
+                </div>
+                
+                <!-- Satellite Integration -->
+                <div class="glass-card rounded-xl p-6 text-center card-hover">
+                    <div class="w-16 h-16 rounded-full gradient-success mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-satellite text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Satellite Data</h3>
+                    <p class="text-sm text-gray-400 mb-4">Real-time earth observation and analysis</p>
+                    <div class="text-xs space-y-1">
+                        <div class="bg-cyan-500/20 text-cyan-400 px-2 py-1 rounded">Sentinel-2</div>
+                        <div class="bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Bhuvan API</div>
+                        <div class="bg-green-500/20 text-green-400 px-2 py-1 rounded">Google Earth</div>
+                    </div>
+                </div>
+                
+                <!-- Demo Platform -->
+                <div class="glass-card rounded-xl p-6 text-center card-hover">
+                    <div class="w-16 h-16 rounded-full gradient-warning mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-play-circle text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Demo Platform</h3>
+                    <p class="text-sm text-gray-400 mb-4">Interactive prototype with simulated data</p>
+                    <div class="text-xs space-y-1">
+                        <div class="bg-orange-500/20 text-orange-400 px-2 py-1 rounded">Live Demo</div>
+                        <div class="bg-green-500/20 text-green-400 px-2 py-1 rounded">Sample Data</div>
+                        <div class="bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Real Features</div>
+                    </div>
+                </div>
+                
+                <!-- Mobile Platform -->
+                <div class="glass-card rounded-xl p-6 text-center card-hover">
+                    <div class="w-16 h-16 rounded-full gradient-secondary mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-mobile-alt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Mobile App</h3>
+                    <p class="text-sm text-gray-400 mb-4">Multilingual, voice-enabled, offline-ready</p>
+                    <div class="text-xs space-y-1">
+                        <div class="bg-pink-500/20 text-pink-400 px-2 py-1 rounded">React Native</div>
+                        <div class="bg-purple-500/20 text-purple-400 px-2 py-1 rounded">Speech API</div>
+                        <div class="bg-blue-500/20 text-blue-400 px-2 py-1 rounded">SQLite</div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass-card mt-12 px-6 py-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="pulse-glow rounded-full p-2">
+                            <i class="fas fa-brain text-2xl text-green-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">AI CropAdvisor</h3>
+                            <p class="text-xs text-gray-400">SIH 2025 Innovation</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Empowering farmers with AI-driven crop recommendations, multilingual support, and offline capabilities.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Core Features</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>• AI Crop Recommendations</li>
+                        <li>• Disease Detection</li>
+                        <li>• Voice Assistant (8+ Languages)</li>
+                        <li>• Offline Mode</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Technology</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>• Machine Learning</li>
+                        <li>• Satellite Data Integration</li>
+                        <li>• Interactive Demo Platform</li>
+                        <li>• Natural Language Processing</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Languages Supported</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>🇮🇳 हिंदी • English</li>
+                        <li>🇮🇳 ਪੰਜਾਬੀ • বাংলা</li>
+                        <li>🇮🇳 తెలుగు • தமிழ்</li>
+                        <li>🇮🇳 मराठी • ગુજરાતી</li>
+                    </ul>
+                </div>
+                
+            </div>
+            
+            <div class="border-t border-gray-700/50 pt-6 text-center">
+                <div class="flex items-center justify-center space-x-6 text-sm text-gray-400">
+                    <span>© 2025 AI CropAdvisor</span>
+                    <span>•</span>
+                    <span>Smart India Hackathon 2025</span>
+                    <span>•</span>
+                    <span>Built for Indian Farmers 🇮🇳</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let isVoiceActive = false;
+        let currentLanguage = 'hi';
+        let chatMessages = [];
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            startRealTimeUpdates();
+        });
+        
+        function initializeApp() {
+            console.log("🚀 AI CropAdvisor - SIH 2025 Initialized");
+            console.log("Features: Multilingual • Voice-Enabled • Offline-Ready • Disease Detection");
+            
+            // Simulate real-time data updates
+            updateSensorData();
+            
+            // Add event listeners
+            document.getElementById('chatInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        }
+        
+        function startRealTimeUpdates() {
+            // Update sensor data every 5 seconds
+            setInterval(updateSensorData, 5000);
+        }
+        
+        function updateSensorData() {
+            // Simulate IoT sensor data updates
+            const moisture = Math.floor(30 + Math.random() * 20);
+            const ph = (6.5 + Math.random() * 0.6).toFixed(1);
+            
+            // Update UI elements would go here in a real implementation
+            console.log(`📊 Sensor Update: Moisture: ${moisture}%, pH: ${ph}`);
+        }
+        
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message to chat
+            addMessageToChat('user', message);
+            input.value = '';
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            // Simulate AI response
+            setTimeout(() => {
+                hideTypingIndicator();
+                const aiResponse = generateAIResponse(message);
+                addMessageToChat('ai', aiResponse);
+            }, 2000);
+        }
+        
+        function addMessageToChat(sender, message) {
+            const chatContainer = document.getElementById('chatContainer');
+            const messageDiv = document.createElement('div');
+            
+            if (sender === 'user') {
+                messageDiv.className = 'flex items-start space-x-3';
+                messageDiv.innerHTML = `
+                    <div class="w-8 h-8 rounded-full gradient-warning flex items-center justify-center">
+                        <i class="fas fa-user text-white text-sm"></i>
+                    </div>
+                    <div class="farmer-chat-bubble rounded-2xl px-4 py-3 max-w-md">
+                        <p class="text-sm">${message}</p>
+                        <div class="text-xs text-gray-400 mt-1">Farmer • Just now</div>
+                    </div>
+                `;
+            } else {
+                messageDiv.className = 'flex items-start space-x-3 justify-end';
+                messageDiv.innerHTML = `
+                    <div class="ai-chat-bubble rounded-2xl px-4 py-3 max-w-md">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <i class="fas fa-brain text-blue-400"></i>
+                            <span class="text-sm font-semibold">AI CropAdvisor</span>
+                        </div>
+                        <p class="text-sm">${message}</p>
+                        <div class="text-xs text-gray-400 mt-3 flex items-center">
+                            <i class="fas fa-satellite mr-1"></i>
+                            AI Analysis Complete
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 rounded-full gradient-primary flex items-center justify-center">
+                        <i class="fas fa-robot text-white text-sm"></i>
+                    </div>
+                `;
+            }
+            
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+        
+        function generateAIResponse(userMessage) {
+            const responses = [
+                "Based on your soil conditions, I recommend Pearl Millet and Groundnut. These crops provide good yield with low water requirements.",
+                "According to current weather and market conditions, wheat cultivation would be most profitable. Expected profit: ₹70,000/hectare.",
+                "Your field shows nitrogen deficiency. Use organic fertilizer and implement crop rotation with legumes.",
+                "Weather forecast indicates rain next week. This is the optimal time for sowing.",
+                "Disease detected in your crop images. Recommend neem oil spray and organic pesticide application.",
+                "Market analysis shows high demand for your selected crops. Current price trend is favorable for selling."
+            ];
+            
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+        
+        function showTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'flex';
+        }
+        
+        function hideTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+        
+        function toggleVoiceAssistant() {
+            const voiceIcon = document.getElementById('voiceIcon');
+            const voiceStatus = document.getElementById('voiceStatus');
+            const voiceWave = document.getElementById('voiceWave');
+            
+            isVoiceActive = !isVoiceActive;
+            
+            if (isVoiceActive) {
+                voiceIcon.className = 'fas fa-stop text-2xl text-white';
+                voiceStatus.textContent = 'Listening... Speak now';
+                voiceWave.style.display = 'flex';
+                
+                // Simulate voice recognition
+                setTimeout(() => {
+                    toggleVoiceAssistant();
+                    addMessageToChat('user', 'मेरी फसल में कीड़े लग गए हैं, क्या करूं?');
+                    setTimeout(() => {
+                        addMessageToChat('ai', 'आपकी फसल में कीट प्रकोप के लिए नीम का तेल स्प्रे करें। जैविक कीटनाशक का उपयोग करें।');
+                    }, 1500);
+                }, 3000);
+            } else {
+                voiceIcon.className = 'fas fa-microphone text-2xl text-white';
+                voiceStatus.textContent = 'Tap to speak in your language';
+                voiceWave.style.display = 'none';
+            }
+        }
+        
+        function startVoiceInput() {
+            toggleVoiceAssistant();
+        }
+        
+        function toggleVoiceMode() {
+            alert('🎤 Voice Mode Activated!\n\nFeatures:\n• Speech-to-text in 8+ Indian languages\n• Natural language processing\n• Offline voice recognition\n• Real-time responses');
+        }
+        
+        function switchLanguage() {
+            const languages = ['हिंदी', 'English', 'ਪੰਜਾਬੀ', 'বাংলা', 'తెలుగు'];
+            const currentIndex = languages.indexOf(event.target.textContent.split(' ')[1]);
+            const nextIndex = (currentIndex + 1) % languages.length;
+            event.target.innerHTML = `<i class="fas fa-language mr-1"></i>${languages[nextIndex]}`;
+            
+            // Update chat placeholder
+            const chatInput = document.getElementById('chatInput');
+            const placeholders = {
+                'हिंदी': 'अपना सवाल टाइप करें या माइक दबाएं...',
+                'English': 'Type your question or press mic...',
+                'ਪੰਜਾਬੀ': 'ਆਪਣਾ ਸਵਾਲ ਟਾਈਪ ਕਰੋ...',
+                'বাংলা': 'আপনার প্রশ্ন টাইপ করুন...',
+                'తెలుగు': 'మీ ప్రశ్నను టైప్ చేయండి...'
+            };
+            chatInput.placeholder = placeholders[languages[nextIndex]];
+        }
+        
+        async function runMLAnalysis() {
+            const button = event.target;
+            const originalText = button.innerHTML;
+            const processingDiv = document.getElementById('mlProcessing');
+            
+            // Show processing
+            button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Processing...';
+            button.disabled = true;
+            processingDiv.style.display = 'block';
+            
+            // Simulate ML processing time
+            await new Promise(resolve => setTimeout(resolve, 4000));
+            
+            // Hide processing and show results
+            processingDiv.style.display = 'none';
+            button.innerHTML = originalText;
+            button.disabled = false;
+            
+            // Add success message to chat
+            addMessageToChat('ai', '✅ ML Analysis Complete! आपके लिए सबसे उपयुक्त फसलों की सिफारिश तैयार है। बाजरा और मूंगफली आपकी मिट्टी और मौसम के लिए सबसे अच्छे विकल्प हैं।');
+        }
+        
+        // Demo function for SIH presentation
+        function runSIHDemo() {
+            console.log("🏆 SIH 2025 - AI CropAdvisor Demo");
+            console.log("=" .repeat(50));
+            
+            const demoFeatures = {
+                "AI Engine": "✅ TensorFlow-based crop prediction model",
+                "Multilingual": "✅ 8+ Indian languages supported",
+                "Voice Assistant": "✅ Speech recognition & synthesis",
+                "Disease Detection": "✅ Computer vision for crop diseases",
+                "Satellite Data": "✅ Real-time earth observation",
+                "Demo Platform": "✅ Interactive prototype with simulated data",
+                "Offline Mode": "✅ Works without internet",
+                "Market Intelligence": "✅ Price trends & demand analysis"
+            };
+            
+            Object.entries(demoFeatures).forEach(([feature, status]) => {
+                console.log(`${feature}: ${status}`);
+            });
+            
+            console.log("\n🎯 Problem Solved:");
+            console.log("• Language barriers eliminated");
+            console.log("• Personalized crop recommendations");
+            console.log("• Real-time disease detection");
+            console.log("• Offline functionality for remote areas");
+            console.log("• Sustainable farming practices");
+            
+            return demoFeatures;
+        }
+        
+        // Comprehensive Demo Functions
+        let demoProgress = 0;
+        let demoFeatures = [];
+        
+        function startFullDemo() {
+            console.log("🚀 Starting Full SIH 2025 Demo Experience");
+            
+            // Show progress tracker
+            document.getElementById('demoProgress').style.display = 'block';
+            
+            // Reset progress
+            demoProgress = 0;
+            demoFeatures = [];
+            updateProgressBar();
+            
+            // Start sequential demo
+            setTimeout(() => runVoiceTest(), 1000);
+        }
+        
+        function runVoiceTest() {
+            updateDemoStatus('voice', 'running', 'Testing...');
+            
+            setTimeout(() => {
+                updateDemoStatus('voice', 'success', 'Completed');
+                demoFeatures.push('Multilingual Voice Recognition');
+                demoProgress += 20;
+                updateProgressBar();
+                
+                addMessageToChat('user', '🎤 My soil is dry, which crop should I plant?');
+                setTimeout(() => {
+                    addMessageToChat('ai', '🧠 For dry soil conditions, I recommend Pearl Millet. It provides excellent yield with minimal water requirements and is heat-tolerant.');
+                    setTimeout(() => runScannerTest(), 2000);
+                }, 1500);
+            }, 3000);
+        }
+        
+        function runScannerTest() {
+            updateDemoStatus('scanner', 'running', 'Scanning...');
+            
+            setTimeout(() => {
+                updateDemoStatus('scanner', 'success', 'Completed');
+                demoFeatures.push('Disease Detection Scanner');
+                demoProgress += 20;
+                updateProgressBar();
+                
+                addMessageToChat('ai', '📸 Scan Complete! Detected mild leaf spot disease. Recommendation: Apply neem oil spray. Confidence: 94%');
+                setTimeout(() => runAITest(), 2000);
+            }, 3000);
+        }
+        
+        function runAITest() {
+            updateDemoStatus('ai', 'running', 'Processing...');
+            
+            setTimeout(() => {
+                updateDemoStatus('ai', 'success', 'Completed');
+                demoFeatures.push('AI Crop Recommendation Engine');
+                demoProgress += 20;
+                updateProgressBar();
+                
+                addMessageToChat('ai', '🧠 AI Analysis Complete! Generated personalized crop recommendations based on soil, weather, and market data.');
+                setTimeout(() => runLanguageTest(), 2000);
+            }, 3000);
+        }
+        
+        function runLanguageTest() {
+            updateDemoStatus('lang', 'running', 'Testing...');
+            
+            setTimeout(() => {
+                updateDemoStatus('lang', 'success', 'Completed');
+                demoFeatures.push('8+ Indian Languages Support');
+                demoProgress += 20;
+                updateProgressBar();
+                
+                addMessageToChat('ai', '🌐 Language Test: Hindi, Punjabi, Bengali, Telugu, Tamil, Marathi, Gujarati, and English - All supported!');
+                setTimeout(() => runOfflineTest(), 2000);
+            }, 2000);
+        }
+        
+        function runOfflineTest() {
+            updateDemoStatus('offline', 'running', 'Testing...');
+            
+            setTimeout(() => {
+                updateDemoStatus('offline', 'success', 'Completed');
+                demoFeatures.push('Offline Mode Capability');
+                demoProgress += 20;
+                updateProgressBar();
+                
+                addMessageToChat('ai', '📱 Offline Mode Test: All core features work without internet connection. Local database and voice models ready!');
+                setTimeout(() => showDemoResults(), 2000);
+            }, 2000);
+        }
+        
+        function updateDemoStatus(type, status, text) {
+            const statusElement = document.getElementById(`${type}-status`);
+            const textElement = document.getElementById(`${type}-text`);
+            
+            if (status === 'running') {
+                statusElement.className = 'w-4 h-4 rounded-full bg-yellow-400 animate-pulse';
+                textElement.textContent = text;
+                textElement.className = 'text-xs text-yellow-400';
+            } else if (status === 'success') {
+                statusElement.className = 'w-4 h-4 rounded-full bg-green-400';
+                textElement.textContent = text;
+                textElement.className = 'text-xs text-green-400';
+            }
+        }
+        
+        function updateProgressBar() {
+            document.getElementById('progressBar').style.width = `${demoProgress}%`;
+        }
+        
+        function showDemoResults() {
+            document.getElementById('demoResults').style.display = 'block';
+            
+            const successList = document.getElementById('successList');
+            const featuresList = document.getElementById('featuresList');
+            
+            successList.innerHTML = '';
+            featuresList.innerHTML = '';
+            
+            const successItems = [
+                'Voice Assistant - Multilingual Support',
+                'Disease Scanner - Computer Vision',
+                'AI Engine - Crop Recommendations',
+                'Language Support - 8+ Indian Languages',
+                'Offline Mode - Full Functionality'
+            ];
+            
+            const keyFeatures = [
+                'Real-time Speech Recognition',
+                'Machine Learning Crop Analysis',
+                'Satellite Data Integration',
+                'Market Intelligence System',
+                'Offline Database Synchronization'
+            ];
+            
+            successItems.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="fas fa-check text-green-400 mr-2"></i>${item}`;
+                successList.appendChild(li);
+            });
+            
+            keyFeatures.forEach(feature => {
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="fas fa-star text-blue-400 mr-2"></i>${feature}`;
+                featuresList.appendChild(li);
+            });
+            
+            // Scroll to results
+            document.getElementById('demoResults').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function resetDemo() {
+            document.getElementById('demoProgress').style.display = 'none';
+            document.getElementById('demoResults').style.display = 'none';
+            
+            // Reset all status indicators
+            ['voice', 'scanner', 'ai', 'lang', 'offline'].forEach(type => {
+                document.getElementById(`${type}-status`).className = 'w-4 h-4 rounded-full bg-gray-600';
+                document.getElementById(`${type}-text`).textContent = 'Pending';
+                document.getElementById(`${type}-text`).className = 'text-xs text-gray-400';
+            });
+            
+            demoProgress = 0;
+            demoFeatures = [];
+            updateProgressBar();
+        }
+        
+        function startVoiceDemo() {
+            addMessageToChat('user', '🎤 Testing voice input: My crops need water, what should I do?');
+            setTimeout(() => {
+                addMessageToChat('ai', '🧠 Voice Recognition Active! Based on your input, I recommend checking soil moisture levels and implementing drip irrigation for water efficiency.');
+            }, 2000);
+        }
+        
+        function startScannerDemo() {
+            addMessageToChat('ai', '📸 Disease Scanner Demo: Simulating crop image analysis...');
+            setTimeout(() => {
+                addMessageToChat('ai', '📊 Scan Results: Healthy crop detected! No diseases found. Confidence: 96%. Continue current care routine.');
+            }, 3000);
+        }
+        
+        function startMLDemo() {
+            addMessageToChat('ai', '🧠 AI Analysis Demo: Processing soil, weather, and market data...');
+            setTimeout(() => {
+                addMessageToChat('ai', '📈 ML Analysis Complete! Top recommendation: Wheat (92% match). Expected yield: 3.2 tons/hectare. Profit potential: ₹75,000/hectare.');
+            }, 3000);
+        }
+        
+        function startSatelliteDemo() {
+            addMessageToChat('ai', '🛰️ Satellite Data Demo: Accessing real-time earth observation data...');
+            setTimeout(() => {
+                addMessageToChat('ai', '🌍 Satellite Analysis: NDVI: 0.78 (Healthy vegetation), Field area: 4.2 hectares, Weather: Favorable for next 7 days.');
+            }, 3000);
+        }
+        
+        function startOfflineDemo() {
+            addMessageToChat('ai', '📱 Offline Mode Demo: Testing functionality without internet...');
+            setTimeout(() => {
+                addMessageToChat('ai', '✅ Offline Test Successful! Voice recognition, disease detection, and crop recommendations all working locally. Database synced.');
+            }, 3000);
+        }
+        
+        function startMarketDemo() {
+            addMessageToChat('ai', '📊 Market Intelligence Demo: Analyzing price trends and demand...');
+            setTimeout(() => {
+                addMessageToChat('ai', '💰 Market Analysis: Wheat prices up 8% this month. High demand expected. Best selling window: Next 2 weeks. Projected profit: +15%.');
+            }, 3000);
+        }
+        
+        // Add demo button for SIH presentation
+        const demoBtn = document.createElement('button');
+        demoBtn.innerHTML = '🏆 Full SIH Demo';
+        demoBtn.className = 'fixed bottom-4 right-4 gradient-primary px-4 py-2 rounded-lg shadow-lg z-50 card-hover';
+        demoBtn.onclick = () => {
+            const demo = runSIHDemo();
+            alert('🏆 SIH 2025 Complete Demo!\n\n✅ All core features demonstrated\n✅ Multilingual voice assistant\n✅ Disease detection scanner\n✅ AI crop recommendations\n✅ Offline mode ready\n✅ Interactive prototype\n\n🎯 Problem Solved: Empowering farmers with AI-driven agricultural intelligence!\n\nCheck console for technical details.');
+        };
+        document.body.appendChild(demoBtn);
+        
+        // Demo Data simulation
+        function simulateDemoData() {
+            const demoData = {
+                soilMoisture: Math.floor(25 + Math.random() * 30),
+                pH: (6.0 + Math.random() * 2).toFixed(1),
+                temperature: Math.floor(25 + Math.random() * 15),
+                nitrogen: Math.floor(80 + Math.random() * 40),
+                phosphorus: Math.floor(30 + Math.random() * 30),
+                potassium: Math.floor(60 + Math.random() * 40)
+            };
+            
+            console.log("📊 Demo Data Update:", demoData);
+            return demoData;
+        }
+        
+        // Start demo data simulation
+        setInterval(simulateDemoData, 10000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9856529c06738135',t:'MTc1ODkyNzA1Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
